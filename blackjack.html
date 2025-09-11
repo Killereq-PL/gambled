@@ -7,21 +7,6 @@
         .page-content { w-full flex flex-col items-center }
     </style>
     <script>
-    local navbuttons = gurt.selectAll('button[style*="navbar-btn"]')
-
-    for i, v in ipairs(navbuttons) do
-        local subscription = v:on('click', function(event)
-            local id = v:getAttribute('id')
-            if id == 'navbar-home' then
-                gurt.location.goto('index.html')
-            elseif id == 'navbar-games' then
-                gurt.location.goto('games.html')
-            elseif id == 'navbar-about' then
-                gurt.location.goto('about.html')
-            end
-        end)
-    end
-
     local canvas = gurt.select('#game-canvas')
 
     local ctx = canvas:withContext('2d')
@@ -50,6 +35,7 @@
     drawCard(60,300,"♠","A",false)
     drawCard(180,300,"♥","K",false)
     </script>
+    <script src="common.lua" />
 </head>
 
 <body style="bg-[#161a1d] text-white">

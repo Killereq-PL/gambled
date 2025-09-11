@@ -10,21 +10,6 @@
         .game-cards { w-75 flex flex-row flex-wrap justify-evenly items-stretch row-gap-10 col-gap-[160px] }
     </style>
     <script>
-    local navbuttons = gurt.selectAll('button[style*="navbar-btn"]')
-
-    for i, v in ipairs(navbuttons) do
-        local subscription = v:on('click', function(event)
-            local id = v:getAttribute('id')
-            if id == 'navbar-home' then
-                gurt.location.goto('index.html')
-            elseif id == 'navbar-games' then
-                gurt.location.goto('games.html')
-            elseif id == 'navbar-about' then
-                gurt.location.goto('about.html')
-            end
-        end)
-    end
-
     local cards = gurt.selectAll('button[style*="card-btn"]')
 
     for i, v in ipairs(cards) do
@@ -44,6 +29,7 @@
         end)
     end
     </script>
+    <script src="common.lua" />
 </head>
 
 <body style="bg-[#161a1d] text-white">

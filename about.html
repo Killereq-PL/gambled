@@ -7,22 +7,7 @@
         .navbar-btn { font-sans border-[#3a454d] bg-[#2d353b] p-2 hover:text-gray-200 }
         .page-content { w-full flex flex-col items-center }
     </style>
-    <script>
-    local navbuttons = gurt.selectAll('button[style*="navbar-btn"]')
-
-    for i, v in ipairs(navbuttons) do
-        local subscription = v:on('click', function(event)
-            local id = v:getAttribute('id')
-            if id == 'navbar-home' then
-                gurt.location.goto('index.html')
-            elseif id == 'navbar-games' then
-                gurt.location.goto('games.html')
-            elseif id == 'navbar-about' then
-                gurt.location.goto('about.html')
-            end
-        end)
-    end
-    </script>
+    <script src="common.lua" />
 </head>
 
 <body style="bg-[#161a1d] text-white">

@@ -7,30 +7,41 @@
         .page-content { w-full flex flex-col items-center }
     </style>
     <script>
-    local navbuttons = gurt.selectAll('button[style*="navbar-btn"]')
+    local wheeldiv = gurt.select('#wheel-container')
+    local wheel    = gurt.select('#wheel')
 
-    for i, v in ipairs(navbuttons) do
-        local subscription = v:on('click', function(event)
-            local id = v:getAttribute('id')
-            if id == 'navbar-home' then
-                gurt.location.goto('index.html')
-            elseif id == 'navbar-games' then
-                gurt.location.goto('games.html')
-            elseif id == 'navbar-about' then
-                gurt.location.goto('about.html')
-            end
-        end)
+    wheeldiv:createTween()
+        :to('x', gurt.width()/4)
+        :to('y', 240)
+        :duration(0.0)
+        :play()
+    wheel:createTween()
+        :to('x', -240)
+        :to('y', -240)
+        :duration(0.0)
+        :play()
+    
+    function spinWheel()
+        wheeldiv:createTween()
+            :to('rotation', 0)
+            :duration(0.0)
+            :play()
+        wheeldiv:createTween()
+            :to('rotation', 3600+math.random(0, 360))
+            :duration(5.0)
+            :easing('out')
+            :transition('circ')
+            :play()
     end
 
-    local wheel = gurt.select('#animated-box')
-    -- Rotation
-    wheel:createTween()
-        :to('rotation', 360)
-        :duration(3.0)
-        :easing('inout')
-        :transition('sine')
-        :play()
+    local button = gurt.select('#spin-btn')
+
+    -- Click event
+    local subscription = button:on('click', function(event)
+        spinWheel()
+    end)
     </script>
+    <script src="common.lua" />
 </head>
 
 <body style="bg-[#161a1d] text-white">
@@ -46,7 +57,41 @@
         </div>
     </div>
     <h1 style="mt-6 text-5xl font-bold text-center font-mono">Roulette</h1>
-    <div class="page-content" style="page-content">
-        <img src="gurt://localhost/roulette.png" style="" />
+    <div class="page-content" style="page-content flex-row">
+        <div id="wheel-container">
+            <img src="gurt://localhost/roulette.png" id="wheel" style="w-30" />
+        </div>
+        <div id="bet-table" style="ml-[500px] bg-green-600 border-2 border-white rounded p-6 pr-20 flex flex-col">
+            <p style="font-sans">Bets</p>
+            <div style="flex flex-row">
+                <input style="text-white border-white" type="radio" group="bets" />
+                <input style="text-white border-white" type="number" min="0" max="36" step="1" value="5" placeholder="0-36" />
+            </div>
+            <div style="flex flex-row">
+                <input style="text-white border-white" type="radio" group="bets" />
+                <span>1 to 18</span>
+            </div>
+            <div style="flex flex-row">
+                <input style="text-white border-white" type="radio" group="bets" />
+                <span>19 to 36</span>
+            </div>
+            <div style="flex flex-row">
+                <input style="text-white border-white" type="radio" group="bets" checked="true" />
+                <span>Black</span>
+            </div>
+            <div style="flex flex-row">
+                <input style="text-white border-white" type="radio" group="bets" checked="true" />
+                <span>Red</span>
+            </div>
+            <div style="flex flex-row">
+                <input style="text-white border-white" type="radio" group="bets" checked="true" />
+                <span>Black</span>
+            </div>
+            <div style="flex flex-row">
+                <input style="text-white border-white" type="radio" group="bets" checked="true" />
+                <span>Red</span>
+            </div>
+            <button style="text-lg px-4 py-2 m-4" id="spin-btn">SPIN</button>
+        </div>
     </div>
 </body>
