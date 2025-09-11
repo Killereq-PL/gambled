@@ -15,10 +15,12 @@ end
 
 local coindisplay = gurt.select('#coins-display-value')
 
+--[[
 local process = gurt.create('postprocess', {
     preset = "rblur"
 })
 gurt.body:append(process)
+]]
 
 local coins = gurt.crumbs.get("coins")
 if not coins then

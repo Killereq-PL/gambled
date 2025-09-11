@@ -8,7 +8,20 @@
     </style>
     <script>
     local wheeldiv = gurt.select('#wheel-container')
+    local wheelsfx = gurt.select('#wheel-audio')
     local wheel    = gurt.select('#wheel')
+
+    local spinning = true -- cheap fix for broken gurt
+
+    local wheelangle = 0
+
+    local wintext = gurt.select('#win-text')
+
+    local timeoutId = setTimeout(function()
+        spinning = false
+    end, 1000)
+
+    local wheelnumbers = {0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26}
 
     wheeldiv:createTween()
         :to('x', gurt.width()/4)
@@ -21,24 +34,39 @@
         :duration(0.0)
         :play()
     
+    local button = gurt.select('#spin-btn')
+
+    function calculateWin(number)
+        return number
+    end
+
     function spinWheel()
+        wheelsfx.src = "gurt://localhost/roulette.mp3"
         wheeldiv:createTween()
             :to('rotation', 0)
             :duration(0.0)
             :play()
+        wheelangle = 3600+math.random(0, 360)
         wheeldiv:createTween()
-            :to('rotation', 3600+math.random(0, 360))
+            :to('rotation', wheelangle)
             :duration(5.0)
             :easing('out')
             :transition('circ')
             :play()
+        wheelsfx:play()
+        spinning = true
+        local timeoutId = setTimeout(function()
+            spinning = false
+            local number = (wheelangle-3600+23)//36
+            wintext.text = calculateWin(wheelnumbers[number])
+        end, 5000)
     end
-
-    local button = gurt.select('#spin-btn')
 
     -- Click event
     local subscription = button:on('click', function(event)
-        spinWheel()
+        if not spinning then
+            spinWheel()
+        end
     end)
     </script>
     <script src="common.lua" />
@@ -58,40 +86,47 @@
     </div>
     <h1 style="mt-6 text-5xl font-bold text-center font-mono">Roulette</h1>
     <div class="page-content" style="page-content flex-row">
+        <audio src="gurt://localhost/roulette.mp3" id="wheel-audio"></audio>
         <div id="wheel-container">
             <img src="gurt://localhost/roulette.png" id="wheel" style="w-30" />
         </div>
         <div id="bet-table" style="ml-[500px] bg-green-600 border-2 border-white rounded p-6 pr-20 flex flex-col">
+            <div style="flex flex-row mb-4">
+                <span style="font-sans mr-2">Bet Amount</span>
+                <input style="text-white border-white font-sans" type="number" min="0" max="10000" step="10" value="100" placeholder="coins" />
+            </div>
             <p style="font-sans">Bets</p>
             <div style="flex flex-row">
-                <input style="text-white border-white" type="radio" group="bets" />
-                <input style="text-white border-white" type="number" min="0" max="36" step="1" value="5" placeholder="0-36" />
+                <input style="text-white border-white font-sans" id="bets-radio-number" type="radio" group="bets" value="true" />
+                <span style="font-sans mr-2">Number</span>
+                <input style="text-white border-white font-sans" id="bets-input-number"type="number" min="0" max="36" step="1" value="12" placeholder="0-36" />
             </div>
             <div style="flex flex-row">
-                <input style="text-white border-white" type="radio" group="bets" />
-                <span>1 to 18</span>
+                <input style="text-white border-white font-sans" id="bets-radio-1-18" type="radio" group="bets" />
+                <span style="font-sans">1 to 18</span>
             </div>
             <div style="flex flex-row">
-                <input style="text-white border-white" type="radio" group="bets" />
-                <span>19 to 36</span>
+                <input style="text-white border-white font-sans" id="bets-radio-19-36" type="radio" group="bets" />
+                <span style="font-sans">19 to 36</span>
             </div>
             <div style="flex flex-row">
-                <input style="text-white border-white" type="radio" group="bets" checked="true" />
-                <span>Black</span>
+                <input style="text-white border-white font-sans" id="bets-radio-odd" type="radio" group="bets" />
+                <span style="font-sans">Odd</span>
             </div>
             <div style="flex flex-row">
-                <input style="text-white border-white" type="radio" group="bets" checked="true" />
-                <span>Red</span>
+                <input style="text-white border-white font-sans" id="bets-radio-even" type="radio" group="bets" />
+                <span style="font-sans">Even</span>
             </div>
             <div style="flex flex-row">
-                <input style="text-white border-white" type="radio" group="bets" checked="true" />
-                <span>Black</span>
+                <input style="text-white border-white font-sans" id="bets-radio-black" type="radio" group="bets" />
+                <span style="font-sans">Black</span>
             </div>
             <div style="flex flex-row">
-                <input style="text-white border-white" type="radio" group="bets" checked="true" />
-                <span>Red</span>
+                <input style="text-white border-white font-sans" id="bets-radio-red" type="radio" group="bets" />
+                <span style="font-sans">Red</span>
             </div>
             <button style="text-lg px-4 py-2 m-4" id="spin-btn">SPIN</button>
         </div>
     </div>
+    <h2 id="win-text" style="font-bold text-center font-sans mt-6"></h2>
 </body>
