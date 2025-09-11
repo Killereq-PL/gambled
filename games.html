@@ -1,0 +1,99 @@
+<head>
+    <title>Gambled (games)</title>
+    <icon src="gurt://example.real/icon.png">
+    <style>
+        .card { bg-[#1e293b] text-white rounded-xl p-6 shadow-lg border-2 border-[#3a454d] font-sans w-35}
+        .card-btn { bg-[#3b82f6] text-white px-4 py-2 mt-4 rounded hover:bg-[#2563eb] }
+        .navbar { z-10 h-8 w-full flex flex-row items-center gap-4 p-4 bg-[#2d353b] border-b-2 border-[#3a454d] }
+        .navbar-btn { font-sans border-[#3a454d] bg-[#2d353b] p-2 hover:text-gray-200 }
+        .page-content { w-full flex flex-col items-center justify-center }
+        .game-cards { w-75 flex flex-row flex-wrap justify-evenly items-stretch row-gap-10 col-gap-[160px] }
+    </style>
+    <script>
+    local navbuttons = gurt.selectAll('button[style*="navbar-btn"]')
+
+    for i, v in ipairs(navbuttons) do
+        local subscription = v:on('click', function(event)
+            local id = v:getAttribute('id')
+            if id == 'navbar-home' then
+                gurt.location.goto('index.html')
+            elseif id == 'navbar-games' then
+                gurt.location.goto('games.html')
+            elseif id == 'navbar-about' then
+                gurt.location.goto('about.html')
+            end
+        end)
+    end
+
+    local cards = gurt.selectAll('button[style*="card-btn"]')
+
+    for i, v in ipairs(cards) do
+        local subscription = v:on('click', function(event)
+            local id = v:getAttribute('id')
+            if id == 'roulette-play-btn' then
+                gurt.location.goto('roulette.html')
+            elseif id == 'blackjack-play-btn' then
+                gurt.location.goto('blackjack.html')
+            elseif id == 'slots-play-btn' then
+                gurt.location.goto('slots.html')
+            elseif id == 'dice-play-btn' then
+                gurt.location.goto('dice.html')
+            elseif id == 'coinflip-play-btn' then
+                gurt.location.goto('coinflip.html')
+            end
+        end)
+    end
+    </script>
+</head>
+
+<body style="bg-[#161a1d] text-white">
+    <div style="navbar" class="navbar">
+        <h1 style="text-xl font-bold font-mono">Gambled</h1>
+        <button style="navbar-btn font-sans" id="navbar-home">home</button>
+        <button style="navbar-btn font-sans" id="navbar-games">games</button>
+        <button style="navbar-btn font-sans" id="navbar-about">about</button>
+        <span style="flex-grow-1"></span>
+        <div style="p-2 border-2 border-[#3a454d] bg-[#2d353b] rounded font-sans">c 200</div>
+    </div>
+    <h1 style="mt-6 text-5xl font-bold text-center font-mono">Games</h1>
+    <p style="text-lg text-center">Browse through the available games</p>
+    <div class="page-content" style="page-content">
+        <div class="game-cards" style="game-cards">
+            <div style="card">
+                <div style="font-bold text-lg font-sans mb-2">Roulette</div>
+                <div style="font-sans text-sm">
+                Bet on a number or color and spin the wheel
+                </div>
+                <button style="card-btn" id="roulette-play-btn">Play</button>
+            </div>
+            <div style="card">
+                <div style="font-bold text-lg font-sans mb-2">Blackjack</div>
+                <div style="font-sans text-sm">
+                Get as close to 21 as possible without going over
+                </div>
+                <button style="card-btn" id="blackjack-play-btn">Play</button>
+            </div>
+            <div style="card">
+                <div style="font-bold text-lg font-sans mb-2">Slots</div>
+                <div style="font-sans text-sm">
+                Pull the lever and start praying
+                </div>
+                <button style="card-btn" id="slots-play-btn">Play</button>
+            </div>
+            <div style="card">
+                <div style="font-bold text-lg font-sans mb-2">Dice</div>
+                <div style="font-sans text-sm">
+                Bet on a number and roll the dice
+                </div>
+                <button style="card-btn" id="dice-play-btn">Play</button>
+            </div>
+            <div style="card">
+                <div style="font-bold text-lg font-sans mb-2">Coin Flip</div>
+                <div style="font-sans text-sm">
+                Bet on a side and flip a coin
+                </div>
+                <button style="card-btn" id="coinflip-play-btn">Play</button>
+            </div>
+        </div>
+    </div>
+</body>
