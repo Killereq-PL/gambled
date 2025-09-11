@@ -1,6 +1,6 @@
 <head>
     <title>Gambled (roulette)</title>
-    <icon src="gurt://localhost/icon.png">
+    <icon src="gurt://gambled.web/icon.png">
     <style>
         .navbar { z-10 h-8 w-full flex flex-row items-center gap-4 p-4 bg-[#2d353b] border-b-2 border-[#3a454d] }
         .navbar-btn { font-sans border-[#3a454d] bg-[#2d353b] p-2 hover:text-gray-200 }
@@ -22,6 +22,7 @@
     end, 1000)
 
     local wheelnumbers = {0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26}
+    local rednumbers = {32,19,21,25,34,27,36,30,23,5,16,1,14,9,18,7,12,3}
 
     wheeldiv:createTween()
         :to('x', gurt.width()/4)
@@ -36,12 +37,36 @@
     
     local button = gurt.select('#spin-btn')
 
+    local betamount       = gurt.select('#bet-amount')
+    local betsradionumber = gurt.select('#bets-radio-number')
+    local betsinputnumber = gurt.select('#bets-input-number')
+    local betsradio118    = gurt.select('#bets-radio-1-18')
+    local betsradio1936   = gurt.select('#bets-radio-19-36')
+    local betsradioeven   = gurt.select('#bets-radio-even')
+    local betsradioodd    = gurt.select('#bets-radio-odd')
+    local betsradioblack  = gurt.select('#bets-radio-black')
+    local betsradiored    = gurt.select('#bets-radio-red')
+
     function calculateWin(number)
-        return number
+        if betsradionumber then
+            return number == betsinputnumber.value
+        elseif betsradio118 then
+            return number >= 1 and number <= 18
+        elseif betsradio1936 then
+            return number >= 19 and number <= 36
+        elseif betsradioeven then
+            return number % 2 == 0
+        elseif betsradioodd then
+            return number % 2 ~= 0
+        elseif betsradioblack then
+            return table.find(rednumbers, number) == nil
+        elseif betsradiored then
+            return table.find(rednumbers, number) ~= nil
+        end
     end
 
     function spinWheel()
-        wheelsfx.src = "gurt://localhost/roulette.mp3"
+        wheelsfx.src = "gurt://gambled.web/roulette.mp3"
         wheeldiv:createTween()
             :to('rotation', 0)
             :duration(0.0)
@@ -55,10 +80,28 @@
             :play()
         wheelsfx:play()
         spinning = true
+
+        local coins = gurt.crumbs.get("coins")
+        coins -= betamount.value
+
+        gurt.crumbs.set({
+            name = "coins",
+            value = coins
+        })
         local timeoutId = setTimeout(function()
             spinning = false
-            local number = (wheelangle-3600+23)//36
-            wintext.text = calculateWin(wheelnumbers[number])
+            --local number = (wheelangle-3600)//10
+            local number = 0
+            local won = calculateWin(wheelnumbers[number])
+            wintext.text = string.format('%d YOU %s %d$', number, won and "WON" or "LOST", betamount.value)
+            if won then
+                local coins = gurt.crumbs.get("coins")
+                coins += betamount.value*2
+                gurt.crumbs.set({
+                    name = "coins",
+                    value = tostring(coins)
+                })
+            end
         end, 5000)
     end
 
@@ -80,20 +123,20 @@
         <button style="navbar-btn font-sans" id="navbar-about">about</button>
         <span style="flex-grow-1"></span>
         <div id="coins-display" style="p-2 border-2 border-[#3a454d] bg-[#2d353b] rounded font-sans flex">
-            <img src="gurt://localhost/coin.png" style="w-6 h-6" />
+            <img src="gurt://gambled.web/coin.png" style="w-6 h-6" />
             <p id="coins-display-value">200</p>
         </div>
     </div>
     <h1 style="mt-6 text-5xl font-bold text-center font-mono">Roulette</h1>
     <div class="page-content" style="page-content flex-row">
-        <audio src="gurt://localhost/roulette.mp3" id="wheel-audio"></audio>
+        <audio src="gurt://gambled.web/roulette.mp3" id="wheel-audio"></audio>
         <div id="wheel-container">
-            <img src="gurt://localhost/roulette.png" id="wheel" style="w-30" />
+            <img src="gurt://gambled.web/roulette.png" id="wheel" style="w-30" />
         </div>
         <div id="bet-table" style="ml-[500px] bg-green-600 border-2 border-white rounded p-6 pr-20 flex flex-col">
             <div style="flex flex-row mb-4">
                 <span style="font-sans mr-2">Bet Amount</span>
-                <input style="text-white border-white font-sans" type="number" min="0" max="10000" step="10" value="100" placeholder="coins" />
+                <input style="text-white border-white font-sans" id="bet-amount" type="number" min="0" max="10000" step="10" value="100" placeholder="coins" />
             </div>
             <p style="font-sans">Bets</p>
             <div style="flex flex-row">

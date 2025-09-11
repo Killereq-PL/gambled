@@ -34,11 +34,8 @@ end
 coindisplay.text = coins
 
 local intervalId = setInterval(function()
+    coins = gurt.crumbs.get("coins")
     if coindisplay.text ~= coins then
         coindisplay.text = coins
-        gurt.crumbs.set({
-            name = "coins",
-            value = tostring(coins)
-        })
     end
-end, 1000)
+end, 100)
