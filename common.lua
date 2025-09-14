@@ -26,9 +26,9 @@ local coins = gurt.crumbs.get("coins")
 if not coins then
     gurt.crumbs.set({
         name = "coins",
-        value = "100000000"
+        value = "1000"
     })
-    coins = 100000000
+    coins = 1000
 end
 
 coindisplay.text = coins
@@ -36,6 +36,10 @@ coindisplay.text = coins
 local intervalId = setInterval(function()
     coins = gurt.crumbs.get("coins")
     if coindisplay.text ~= coins then
-        coindisplay.text = math.round(coins)
+        coindisplay.text = coins
     end
+    gurt.crumbs.set({
+        name = "coins",
+        value = math.floor(coins)
+    })
 end, 100)

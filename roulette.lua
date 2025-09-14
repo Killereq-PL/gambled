@@ -38,24 +38,24 @@ local betsradioblack  = gurt.select('#bets-radio-black')
 local betsradiored    = gurt.select('#bets-radio-red')
 function calculateWin(number)
     number = tonumber(number)
-    if betsradionumber.value then
+    if betsradionumber.value == true then
         return number == math.round(betsinputnumber.value)
-    elseif betsradio118.value then
+    elseif betsradio118.value == true then
         return number >= 1 and number <= 18
-    elseif betsradio1936.value then
+    elseif betsradio1936.value == true then
         return number >= 19 and number <= 36
-    elseif betsradioeven.value then
+    elseif betsradioeven.value == true then
         return number % 2 == 0
-    elseif betsradioodd.value then
+    elseif betsradioodd.value == true then
         return number % 2 ~= 0
-    elseif betsradioblack.value then
-        return table.find(rednumbers, number) == nil
-    elseif betsradiored.value then
-        return table.find(rednumbers, number) ~= nil
+    elseif betsradioblack.value == true then
+        return rednumbers[number] == nil
+    elseif betsradiored.value == true then
+        return rednumbers[number] ~= nil
     end
 end
 function spinWheel()
-    wheelsfx.src = "gurt://localhost/roulette.mp3"
+    wheelsfx.src = "gurt://localhost/public/roulette.mp3"
     wheeldiv:createTween()
         :to('rotation', 0)
         :parallel()

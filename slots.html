@@ -1,0 +1,33 @@
+<head>
+    <title>Gambled (slots)</title>
+    <icon src="gurt://localhost/icon.png" />
+    <style>
+        .navbar { z-10 h-8 w-full flex flex-row items-center gap-4 p-4 bg-[#2d353b] border-b-2 border-[#3a454d] }
+        .navbar-btn { font-sans border-[#3a454d] bg-[#2d353b] p-2 hover:text-gray-200 }
+        .page-content { w-full flex flex-col items-center }
+    </style>
+    <script src="slots.lua" />
+    <script src="common.lua" />
+</head>
+
+<body style="bg-[#161a1d] text-white">
+    <div style="navbar" class="navbar">
+        <h1 style="text-xl font-bold font-mono">Gambled</h1>
+        <button style="navbar-btn font-sans" id="navbar-home">home</button>
+        <button style="navbar-btn font-sans" id="navbar-games">games</button>
+        <button style="navbar-btn font-sans" id="navbar-about">about</button>
+        <span style="flex-grow-1"></span>
+        <div id="coins-display" style="p-2 border-2 border-[#3a454d] bg-[#2d353b] rounded font-sans flex">
+            <img src="gurt://localhost/public/coin.png" style="w-6 h-6" />
+            <p id="coins-display-value">200</p>
+        </div>
+    </div>
+    <h1 style="mt-6 text-5xl font-bold text-center font-mono">Slots</h1>
+    <div class="page-content" style="page-content">
+        
+        <div style="flex flex-col gap-5 justify-between p-2 border-2 border-[#3a454d] rounded w-[300px]">
+            
+            <button style="p-4 bg-[#3a454d] w-[120px] hover:bg-[#4b5963]">STAND</button>
+        </div>
+    </div>
+</body>

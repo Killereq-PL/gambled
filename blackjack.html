@@ -1,40 +1,12 @@
 <head>
-    <title>Gambled (about)</title>
-    <icon src="gurt://localhost/icon.png">
+    <title>Gambled (blackjack)</title>
+    <icon src="gurt://localhost/icon.png" />
     <style>
         .navbar { z-10 h-8 w-full flex flex-row items-center gap-4 p-4 bg-[#2d353b] border-b-2 border-[#3a454d] }
         .navbar-btn { font-sans border-[#3a454d] bg-[#2d353b] p-2 hover:text-gray-200 }
         .page-content { w-full flex flex-col items-center }
     </style>
-    <script>
-    local canvas = gurt.select('#game-canvas')
-
-    local ctx = canvas:withContext('2d')
-    local shaderCtx = canvas:withContext('shader')
-
-    function drawCard(x,y,suit,rank,covered)
-        ctx:fillRect(x,y,160,240,'#ffffff')
-        ctx:strokeRect(x,y,160,240,'#000000',3)
-        if covered then
-            for rx=20, 140, 20 do
-                for ry=20, 220, 20 do
-                    if rx % 40 == 0 then
-                        local rc = '#ffffff'
-                    else
-                        local rc = '#000000'
-                    end
-                    ctx:fillRect(x+rx,y+ry,20,20,rc)
-                end
-            end
-        end
-    end
-
-    drawCard(60,0,"♦","2",false)
-    drawCard(180,0,"♣","10",true)
-
-    drawCard(60,300,"♠","A",false)
-    drawCard(180,300,"♥","K",false)
-    </script>
+    <script src="blackjack.lua" />
     <script src="common.lua" />
 </head>
 
@@ -46,16 +18,26 @@
         <button style="navbar-btn font-sans" id="navbar-about">about</button>
         <span style="flex-grow-1"></span>
         <div id="coins-display" style="p-2 border-2 border-[#3a454d] bg-[#2d353b] rounded font-sans flex">
-            <img src="gurt://localhost/coin.png" style="w-6 h-6" />
+            <img src="gurt://localhost/public/coin.png" style="w-6 h-6" />
             <p id="coins-display-value">200</p>
         </div>
     </div>
     <h1 style="mt-6 text-5xl font-bold text-center font-mono">Blackjack</h1>
     <div class="page-content" style="page-content">
-        <canvas style="w-1/2 h-[600px]" id="game-canvas" />
-        <div style="flex flex-row gap-5">
-            <button style="p-4">HIT</button>
-            <button style="p-4">STAND</button>
+        <div style="flex flex-row items-center">
+            <div style="flex flex-col mx-[320px] items-start">
+                <h3 style="font-sans" id="cards-dealer-header">DEALER (21)</h3>
+                <div style="h-[440px] w-[440px]" id="cards-dealer"></div>
+            </div>
+            <div style="flex flex-col mx-[320px] items-start">
+                <h3 style="font-sans" id="cards-player-header">PLAYER (21)</h3>
+                <div style="h-[440px] w-[440px]" id="cards-player"></div>
+            </div>
+        </div>
+        <h2 id="win-text" style="font-bold text-center font-sans my-6">DEALER BUST! YOU WIN!</h2>
+        <div style="flex flex-row gap-5 justify-between p-2 border-2 border-[#3a454d] rounded w-[300px]">
+            <button style="p-4 bg-[#3a454d] w-[120px] hover:bg-[#4b5963]">HIT</button>
+            <button style="p-4 bg-[#3a454d] w-[120px] hover:bg-[#4b5963]">STAND</button>
         </div>
     </div>
 </body>
