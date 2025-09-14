@@ -1,6 +1,6 @@
 <head>
     <title>Gambled (roulette)</title>
-    <icon src="gurt://gambled.web/icon.png">
+    <icon src="gurt://localhost/icon.png">
     <style>
         .navbar { z-10 h-8 w-full flex flex-row items-center gap-4 p-4 bg-[#2d353b] border-b-2 border-[#3a454d] }
         .navbar-btn { font-sans border-[#3a454d] bg-[#2d353b] p-2 hover:text-gray-200 }
@@ -66,7 +66,7 @@
     end
 
     function spinWheel()
-        wheelsfx.src = "gurt://gambled.web/roulette.mp3"
+        wheelsfx.src = "gurt://localhost/roulette.mp3"
         wheeldiv:createTween()
             :to('rotation', 0)
             :duration(0.0)
@@ -123,15 +123,15 @@
         <button style="navbar-btn font-sans" id="navbar-about">about</button>
         <span style="flex-grow-1"></span>
         <div id="coins-display" style="p-2 border-2 border-[#3a454d] bg-[#2d353b] rounded font-sans flex">
-            <img src="gurt://gambled.web/coin.png" style="w-6 h-6" />
+            <img src="gurt://localhost/coin.png" style="w-6 h-6" />
             <p id="coins-display-value">200</p>
         </div>
     </div>
     <h1 style="mt-6 text-5xl font-bold text-center font-mono">Roulette</h1>
     <div class="page-content" style="page-content flex-row">
-        <audio src="gurt://gambled.web/roulette.mp3" id="wheel-audio"></audio>
+        <audio src="gurt://localhost/roulette.mp3" id="wheel-audio"></audio>
         <div id="wheel-container">
-            <img src="gurt://gambled.web/roulette.png" id="wheel" style="w-30" />
+            <img src="gurt://localhost/roulette.png" id="wheel" style="w-30" />
         </div>
         <div id="bet-table" style="ml-[500px] bg-green-600 border-2 border-white rounded p-6 pr-20 flex flex-col">
             <div style="flex flex-row mb-4">
