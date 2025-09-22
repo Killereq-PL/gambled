@@ -38,19 +38,19 @@ local betsradioblack  = gurt.select('#bets-radio-black')
 local betsradiored    = gurt.select('#bets-radio-red')
 function calculateWin(number)
     number = tonumber(number)
-    if betsradionumber.value == true then
+    if betsradionumber.value == "true" then
         return number == math.round(betsinputnumber.value)
-    elseif betsradio118.value == true then
+    elseif betsradio118.value == "true" then
         return number >= 1 and number <= 18
-    elseif betsradio1936.value == true then
+    elseif betsradio1936.value == "true" then
         return number >= 19 and number <= 36
-    elseif betsradioeven.value == true then
+    elseif betsradioeven.value == "true" then
         return number % 2 == 0
-    elseif betsradioodd.value == true then
+    elseif betsradioodd.value == "true" then
         return number % 2 ~= 0
-    elseif betsradioblack.value == true then
+    elseif betsradioblack.value == "true" then
         return rednumbers[number] == nil
-    elseif betsradiored.value == true then
+    elseif betsradiored.value == "true" then
         return rednumbers[number] ~= nil
     end
 end
@@ -80,13 +80,21 @@ function spinWheel()
     })
     initialbet = betamount.value
     wintext.text = ""
+    --betamount
+    --betsradionumber
+    --betsinputnumber
+    --betsradio118
+    --betsradio193
+    --betsradioeven
+    --betsradioodd
+    --betsradioblack
+    --betsradiored
     local timeoutId = setTimeout(function()
         spinning = false
-        --local number = (wheelangle-3600)//10
-        local number = 12
+        local number = (wheelangle-3600)//10
+        --local number = 12
         local won = calculateWin(number)
         wintext.text = string.format('%d YOU %s %d$!', number, won and "WON" or "LOST", initialbet)
-        --trace.log(won)
         if won then
             local coins = gurt.crumbs.get("coins")
             coins += initialbet*2
