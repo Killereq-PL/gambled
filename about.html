@@ -3,10 +3,9 @@
     <icon src="gurt://localhost/icon.png" />
     <style>
         .card { bg-[#1e293b] text-white rounded-xl p-6 mt-10 shadow-lg border-2 border-[#3a454d] font-sans }
-        .navbar { z-10 h-8 w-full flex flex-row items-center gap-4 p-4 bg-[#2d353b] border-b-2 border-[#3a454d] }
-        .navbar-btn { font-sans border-[#3a454d] bg-[#2d353b] p-2 hover:text-gray-200 }
         .page-content { w-full flex flex-col items-center }
     </style>
+    <style src="common.css" />
     <script src="common.lua" />
 </head>
 
@@ -16,6 +15,7 @@
         <button style="navbar-btn font-sans" id="navbar-home">home</button>
         <button style="navbar-btn font-sans" id="navbar-games">games</button>
         <button style="navbar-btn font-sans" id="navbar-about">about</button>
+        <button style="navbar-btn font-sans" id="navbar-money">money</button>
         <span style="flex-grow-1"></span>
         <div id="coins-display" style="p-2 border-2 border-[#3a454d] bg-[#2d353b] rounded font-sans flex">
             <img src="gurt://localhost/public/coin.png" style="w-6 h-6" />
@@ -25,10 +25,14 @@
     <h1 style="mt-6 text-5xl font-bold text-center font-mono">About</h1>
     <div class="page-content" style="page-content">
         <p style="text-lg text-center">
-        Gambled is NOT a casino. It's so much more than that.
+Gambled is NOT a casino. It's so much more than that.
 
-        Gambled, THE gambling simulator, redefines the gambling experience by letting you gamble without being in debt (you still can be) and losing everything you have. It's a revolutionary platform because the word revolutionary sounds smart ig. It's also bussin or whatever idk.
-        (just play the game man)
+Gambled, THE gambling simulator, redefines the gambling experience by letting you gamble without being in debt (you still can be) and losing everything you have. It's a revolutionary platform because the word revolutionary sounds smart ig. It's also bussin or whatever idk.
+
+GurtPay integration:
+Out of coins? Or maybe you want to transfer your earnings (or losings) into your GurtPay account? Well you can do just that;
+You can deposit or withdraw your coins in the money tab.
+As of now we only accept card payments.
         </p>
     </div>
 </body>

@@ -9,6 +9,8 @@ for i, v in ipairs(navbuttons) do
             gurt.location.goto('games.html')
         elseif id == 'navbar-about' then
             gurt.location.goto('about.html')
+        elseif id == 'navbar-money' then
+            gurt.location.goto('money.html')
         end
     end)
 end

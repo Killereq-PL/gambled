@@ -3,10 +3,9 @@
     <icon src="gurt://localhost/icon.png" />
     <style>
         .card { bg-[#1e293b] text-white rounded-xl p-6 mt-3 shadow-lg border-2 border-[#3a454d] font-sans }
-        .navbar { z-10 h-8 w-full flex flex-row items-center gap-4 p-4 bg-[#2d353b] border-b-2 border-[#3a454d] }
-        .navbar-btn { font-sans border-[#3a454d] bg-[#2d353b] p-2 hover:text-gray-200 }
         .page-content { w-full flex flex-col items-center }
     </style>
+    <style src="common.css" />
     <script>
     local button = gurt.select('#gamble-button')
 
@@ -24,6 +23,7 @@
         <button style="navbar-btn font-sans" id="navbar-home">home</button>
         <button style="navbar-btn font-sans" id="navbar-games">games</button>
         <button style="navbar-btn font-sans" id="navbar-about">about</button>
+        <button style="navbar-btn font-sans" id="navbar-money">money</button>
         <span style="flex-grow-1"></span>
         <div id="coins-display" style="p-2 border-2 border-[#3a454d] bg-[#2d353b] rounded font-sans flex">
             <img src="gurt://localhost/public/coin.png" style="w-6 h-6" />

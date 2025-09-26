@@ -3,12 +3,12 @@
     <icon src="gurt://localhost/icon.png" />
     <style>
         .card { bg-[#1e293b] text-white rounded-xl p-6 shadow-lg border-2 border-[#3a454d] font-sans w-35}
-        .card-btn { bg-[#3b82f6] text-white px-4 py-2 mt-4 rounded hover:bg-[#2563eb] }
-        .navbar { z-10 h-8 w-full flex flex-row items-center gap-4 p-4 bg-[#2d353b] border-b-2 border-[#3a454d] }
-        .navbar-btn { font-sans border-[#3a454d] bg-[#2d353b] p-2 hover:text-gray-200 }
+        .card-btn { bg-[#3b82f6] text-white px-4 py-2 mt-4 text-base rounded hover:bg-[#2563eb] }
+        .card-btn-disabled { bg-[#222222] text-white px-4 py-2 mt-4 text-base hover:bg-[#2563eb] cursor-not-allowed opacity-50 }
         .page-content { w-full flex flex-col items-center justify-center }
         .game-cards { w-75 flex flex-row flex-wrap justify-evenly items-stretch row-gap-10 col-gap-[160px] }
     </style>
+    <style src="common.css" />
     <script>
     local cards = gurt.selectAll('button[style*="card-btn"]')
 
@@ -38,6 +38,7 @@
         <button style="navbar-btn font-sans" id="navbar-home">home</button>
         <button style="navbar-btn font-sans" id="navbar-games">games</button>
         <button style="navbar-btn font-sans" id="navbar-about">about</button>
+        <button style="navbar-btn font-sans" id="navbar-money">money</button>
         <span style="flex-grow-1"></span>
         <div id="coins-display" style="p-2 border-2 border-[#3a454d] bg-[#2d353b] rounded font-sans flex">
             <img src="gurt://localhost/public/coin.png" style="w-6 h-6" />
@@ -60,14 +61,14 @@
                 <div style="font-sans text-sm">
                 Get as close to 21 as possible without going over
                 </div>
-                <button disabled style="card-btn" id="blackjack-play-btn">Play</button>
+                <button style="card-btn-disabled" id="blackjack-play-btn">Play</button>
             </div>
             <div style="card">
                 <div style="font-bold text-lg font-sans mb-2">Slots (not finished yet)</div>
                 <div style="font-sans text-sm">
                 Pull the lever and start praying
                 </div>
-                <button disabled style="card-btn" id="slots-play-btn">Play</button>
+                <button style="card-btn-disabled" id="slots-play-btn">Play</button>
             </div>
             <div style="card">
                 <div style="font-bold text-lg font-sans mb-2">Dice</div>
