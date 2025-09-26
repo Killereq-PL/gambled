@@ -36,6 +36,15 @@ local betsradioeven   = gurt.select('#bets-radio-even')
 local betsradioodd    = gurt.select('#bets-radio-odd')
 local betsradioblack  = gurt.select('#bets-radio-black')
 local betsradiored    = gurt.select('#bets-radio-red')
+
+function capBetAmount()
+    local coins = gurt.crumbs.get("coins")
+    betamount:setAttribute("max", coins)
+    if tonumber(betamount.value) > tonumber(coins) then
+        betamount.value = tostring(coins)
+    end
+end
+
 function calculateWin(number)
     number = tonumber(number)
     if betsradionumber.value == "true" then
@@ -49,11 +58,12 @@ function calculateWin(number)
     elseif betsradioodd.value == "true" then
         return number % 2 ~= 0
     elseif betsradioblack.value == "true" then
-        return rednumbers[number] == nil
+        return table.find(rednumbers, number) == nil
     elseif betsradiored.value == "true" then
-        return rednumbers[number] ~= nil
+        return table.find(rednumbers, number) ~= nil
     end
 end
+
 function spinWheel()
     wheelsfx.src = "gurt://localhost/public/roulette.mp3"
     wheeldiv:createTween()
@@ -105,6 +115,10 @@ function spinWheel()
         end
     end, 5000)
 end
+
+capBetAmount()
+betamount:on('input', capBetAmount)
+
 -- Click event
 local subscription = button:on('click', function(event)
     if not spinning then

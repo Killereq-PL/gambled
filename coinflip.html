@@ -3,8 +3,8 @@
     <icon src="gurt://localhost/icon.png" />
     <style>
         .page-content { w-full flex flex-col items-center }
-        .bet-card { flex flex-col items-center p-2 border-2 border-[#3a454d] rounded m-2 bg-[#161a1d] hover:bg-[#2d353b] cursor-pointer }
-        .bet-card-active { bg-[#2d353b] }
+        .bet-card { font-sans flex flex-col items-center p-2 border-2 border-[#3a454d] rounded m-2 bg-[#161a1d] hover:bg-[#2d353b] cursor-pointer }
+        .bet-card-active { font-sans bg-[#2d353b] }
     </style>
     <style src="common.css" />
     <script src="coinflip.lua" />
@@ -27,8 +27,8 @@
     <h1 style="mt-6 text-5xl font-bold text-center font-mono">Coinflip</h1>
     <div class="page-content" style="page-content">
         <div id="dice-container" style="m-8 flex flex-row">
-            <img src="gurt://localhost/public/heads.png" style="w-48 h-48" />
-            <img src="gurt://localhost/public/tails.png" style="w-48 h-48" />
+            <img id="heads-coin" src="gurt://localhost/public/heads.png" style="w-48 h-48" />
+            <img id="tails-coin" src="gurt://localhost/public/tails.png" style="w-48 h-48" />
         </div>
         <div style="flex flex-col gap-5 justify-between items-center p-2 border-2 border-[#3a454d] rounded w-[300px]">
             <p style="font-sans text-lg">Bet on:</p>
@@ -44,9 +44,9 @@
             </div>
             <div style="flex flex-row mb-2">
                 <span style="font-sans ml-6 mr-2">Bet Amount</span>
-                <input style="text-white border-white font-sans" id="bet-amount" type="number" min="0" max="10000" step="10" value="100" placeholder="coins" />
+                <input style="text-white border-white font-sans" id="bet-amount" type="number" min="1" max="10000" value="100" placeholder="coins" />
             </div>
-            <button style="p-4 bg-[#3a454d] w-[120px] hover:bg-[#4b5963]">BET</button>
+            <button id="bet-button" style="p-4 bg-[#3a454d] w-[120px] hover:bg-[#4b5963]">BET</button>
         </div>
     </div>
 </body>
